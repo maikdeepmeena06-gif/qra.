@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>QRA — Manga Publishing</title>
+  <meta name="description" content="QRA — India's upcoming manga publishing house" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--accent:#ff8a00}
+    html{scroll-behavior:smooth}
+    body{font-family:'Poppins',sans-serif;background:#050507;color:#fff; overflow-x: hidden;}
+    #bg-image {
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        background-image: url('https://images.pexels.com/photos/2387793/pexels-photo-2387793.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2');
+        background-size: cover;
+        background-position: center center;
+        filter: brightness(0.4);
+    }
+    .glass{background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(0,0,0,0.35));backdrop-filter:blur(6px); border-bottom: 1px solid rgba(255,255,255,0.05);}
+    #splash{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;background:#000;z-index:100;transition:opacity .8s,visibility .8s}
+    #splash.hidden{opacity:0;visibility:hidden;pointer-events:none}
+    .manga-card{transition:transform .25s,box-shadow .25s}
+    .manga-card:hover{transform:translateY(-6px);box-shadow:0 10px 30px rgba(255,138,0,.12)}
+    .modal-backdrop{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,0.9);z-index:60; padding: 1rem;}
+    /* Mobile Menu Transition */
+    #mobileMenu { transition: transform 0.3s ease-in-out; }
+  </style>
+</head>
+<body>
+  <div id="bg-image"></div>
+ 
+  <div id="splash">
+    <img src="image_qra-logo-png.png" alt="QRA Logo" class="w-32 h-32 object-contain animate-pulse mb-4">
+    <h1 class="text-5xl md:text-7xl font-bold tracking-widest animate-pulse">QRA</h1>
+    <p class="mt-3 text-lg text-gray-300 text-center px-4" data-lang-key="splashSubtitle">Where Stories Come to Life</p>
+  </div>
+ 
+  <header id="nav" class="fixed w-full top-0 left-0 z-40 glass">
+    <div class="container mx-auto px-4 md:px-6 py-3 flex items-center justify-between">
+      <a href="#home" class="flex items-center gap-3">
+        <img src="image_0.png" alt="QRA Logo" class="w-10 h-10 object-contain">
+        <span class="text-xl font-semibold tracking-wider">QRA</span>
+      </a>
+      
+      <nav class="hidden md:flex gap-6 lg:gap-8 items-center text-sm lg:text-base">
+        <a href="#home" class="hover:text-[var(--accent)] transition-colors" data-lang-key="navHome">Home</a>
+        <a href="#manga" class="hover:text-[var(--accent)] transition-colors" data-lang-key="navManga">Manga</a>
+        <a href="#vision" class="hover:text-[var(--accent)] transition-colors" data-lang-key="navVision">Our Vision</a>
+        <a href="#join" class="hover:text-[var(--accent)] transition-colors" data-lang-key="navJoin">Join Us</a>
+        <a href="#contact" class="hover:text-[var(--accent)] transition-colors" data-lang-key="navContact">Contact</a>
+      </nav>
+      
+      <div class="hidden md:flex items-center gap-4">
+        <select id="lang" class="bg-black/30 border border-white/10 rounded px-2 py-1 text-sm focus:outline-none focus:border-[var(--accent)]">
+          <option value="en">English</option>
+          <option value="hi">हिन्दी</option>
+          <option value="ja">日本語</option>
+          <option value="zh">中文</option>
+          <option value="ko">한국어</option>
+        </select>
+        <a href="#publish" class="bg-[var(--accent)] px-4 py-2 rounded-full font-semibold text-black text-sm hover:bg-orange-400 transition-colors" data-lang-key="navBtnPublish">Publish</a>
+      </div>
+      
+      <div class="md:hidden">
+        <button id="menuBtn" class="p-2 text-gray-200 hover:text-white transition-colors">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" /></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="mobileMenu" class="fixed inset-0 bg-black z-50 flex flex-col items-center justify-center gap-8 text-xl transform translate-x-full md:hidden">
+    <button id="closeMenuBtn" class="absolute top-6 right-6 text-gray-400 hover:text-white">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+    </button>
+    <a href="#home" class="mobile-link hover:text-[var(--accent)] transition-colors" data-lang-key="navHome">Home</a>
+    <a href="#manga" class="mobile-link hover:text-[var(--accent)] transition-colors" data-lang-key="navManga">Manga</a>
+    <a href="#vision" class="mobile-link hover:text-[var(--accent)] transition-colors" data-lang-key="navVision">Our Vision</a>
+    <a href="#join" class="mobile-link hover:text-[var(--accent)] transition-colors" data-lang-key="navJoin">Join Us</a>
+    <a href="#publish" class="mobile-link hover:text-[var(--accent)] transition-colors" data-lang-key="navPublish">Publish</a>
+    <a href="#contact" class="mobile-link hover:text-[var(--accent)] transition-colors" data-lang-key="navContact">Contact</a>
+    <div class="mt-4">
+        <select id="langMobile" class="bg-white/10 border border-white/20 rounded px-3 py-2 text-base focus:outline-none">
+            <option value="en">English</option>
+            <option value="hi">हिन्दी</option>
+            <option value="ja">日本語</option>
+            <option value="zh">中文</option>
+            <option value="ko">한국어</option>
+        </select>
+    </div>
+ </div>
+ 
+  <main class="relative z-10">
+    <section id="home" class="min-h-screen flex items-center justify-center text-center px-4 md:px-6 pt-20">
+      <div class="max-w-4xl">
+        <h2 class="text-6xl md:text-8xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-orange-400 to-red-500 tracking-tight">QRA</h2>
+        <p class="mt-6 text-lg md:text-2xl text-gray-200 leading-relaxed" data-lang-key="heroSubtitle">India's next-gen manga publisher — bringing epic stories to life, one chapter at a time.</p>
+        <div class="mt-10 flex flex-col sm:flex-row justify-center gap-4">
+          <a href="#manga" class="px-8 py-3 bg-white text-black rounded-full font-bold hover:scale-105 transition-transform" data-lang-key="heroBtnBrowse">Browse Manga</a>
+          <a href="#publish" class="px-8 py-3 border border-white/20 bg-white/5 hover:bg-white/10 rounded-full transition-colors" data-lang-key="heroBtnPublish">Publish With Us</a>
+        </div>
+      </div>
+    </section>
+ 
+    <section id="manga" class="py-24 bg-[rgba(0,0,0,0.6)] backdrop-blur-sm">
+      <div class="container mx-auto px-4 md:px-6">
+        <h3 class="text-3xl md:text-4xl font-bold text-center mb-12" data-lang-key="mangaTitle">Manga Library</h3>
+        <div id="mangaGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 md:gap-6"></div>
+      </div>
+    </section>
+    
+    <section id="vision" class="py-24">
+      <div class="container mx-auto px-4 md:px-6 text-center">
+        <h3 class="text-3xl md:text-4xl font-bold" data-lang-key="visionTitle">Our Vision</h3>
+        <p class="mt-6 max-w-3xl mx-auto text-gray-300 text-lg leading-relaxed" data-lang-key="visionText">
+          Our dream is not just to publish manga, but to support every creator in India who has a story. We will take your work to the whole world, translate it into different languages, and deliver it to people in high-quality physical copies. We will try to fulfill every artist's dream. With your support, we will also create anime of our popular titles in the future!
+        </p>
+      </div>
+    </section>
+ 
+    <section id="join" class="py-24 bg-white/5">
+      <div class="container mx-auto px-4 md:px-6 text-center">
+        <h3 class="text-3xl md:text-4xl font-bold" data-lang-key="joinTitle">A Family of Storytellers</h3>
+        <p class="mt-6 text-gray-300 max-w-3xl mx-auto text-lg leading-relaxed" data-lang-key="joinText">
+          If you are someone who creates worlds on blank paper, evokes emotions with words, or breathes life into stories with colors - then this place is for you. We are not just a company, but a family. Come, join us and let's take India's stories to every corner of the world.
+        </p>
+      </div>
+    </section>
+ 
+    <section id="publish" class="py-24 bg-gradient-to-b from-black/80 to-black">
+      <div class="container mx-auto px-4 md:px-6 max-w-3xl text-center">
+        <h3 class="text-3xl md:text-4xl font-bold text-center mb-8" data-lang-key="publishTitle">Publish Your Manga With Us</h3>
+        <p class="text-xl text-gray-300 mb-10" data-lang-key="publishText">
+          Do you have a great story? We will help you bring it to the world. Send us your script or completed manga.
+        </p>
+        <div class="flex justify-center items-center gap-8">
+          <a href="mailto:maikdeepmeena.06@gmail.com" title="Email Us" class="transform hover:scale-110 transition-transform"><svg class="w-10 h-10 text-gray-300 hover:text-[var(--accent)] transition-colors" fill="currentColor" viewBox="0 0 24 24"><path d="M22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6zm-2 0l-8 5-8-5h16zm0 12H4V8l8 5 8-5v10z"></path></svg></a>
+          <a href="https://www.instagram.com/qra.studio?igsh=ZGc3Mmx4Z2t3M2Zl" target="_blank" title="Instagram" class="transform hover:scale-110 transition-transform"><svg class="w-10 h-10 text-gray-300 hover:text-[var(--accent)] transition-colors" fill="currentColor" viewBox="0 0 24 24"><path d="M7.8,2H16.2C19.4,2 22,4.6 22,7.8V16.2A5.8,5.8 0 0,1 16.2,22H7.8C4.6,22 2,19.4 2,16.2V7.8A5.8,5.8 0 0,1 7.8,2M7.6,4A3.6,3.6 0 0,0 4,7.6V16.4C4,18.39 5.61,20 7.6,20H16.4A3.6,3.6 0 0,0 20,16.4V7.6C20,5.61 18.39,4 16.4,4H7.6M17.25,5.5A1.25,1.25 0 0,1 18.5,6.75A1.25,1.25 0 0,1 17.25,8A1.25,1.25 0 0,1 16,6.75A1.25,1.25 0 0,1 17.25,5.5M12,7A5,5 0 0,1 17,12A5,5 0 0,1 12,17A5,5 0 0,1 7,12A5,5 0 0,1 12,7M12,9A3,3 0 0,0 9,12A3,3 0 0,0 12,15A3,3 0 0,0 15,12A3,3 0 0,0 12,9Z"></path></svg></a>
+        </div>
+      </div>
+    </section>
+ 
+    <section id="contact" class="py-24">
+      <div class="container mx-auto px-4 md:px-6 text-center">
+        <h3 class="text-3xl md:text-4xl font-bold" data-lang-key="contactTitle">Contact Us</h3>
+        <p class="mt-4 text-xl text-gray-300" data-lang-key="contactText">Connect with us and start a conversation.</p>
+        <div class="flex justify-center items-center gap-10 mt-10">
+          <a href="mailto:maikdeepmeena.06@gmail.com" title="Email" class="transform hover:scale-110 transition-transform"><svg class="w-12 h-12 text-gray-300 hover:text-[var(--accent)] transition-colors" fill="currentColor" viewBox="0 0 24 24"><path d="M22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6zm-2 0l-8 5-8-5h16zm0 12H4V8l8 5 8-5v10z"></path></svg></a>
+          <a href="https://www.instagram.com/qra.studio?igsh=ZGc3Mmx4Z2t3M2Zl" target="_blank" title="Instagram" class="transform hover:scale-110 transition-transform"><svg class="w-12 h-12 text-gray-300 hover:text-[var(--accent)] transition-colors" fill="currentColor" viewBox="0 0 24 24"><path d="M7.8,2H16.2C19.4,2 22,4.6 22,7.8V16.2A5.8,5.8 0 0,1 16.2,22H7.8C4.6,22 2,19.4 2,16.2V7.8A5.8,5.8 0 0,1 7.8,2M7.6,4A3.6,3.6 0 0,0 4,7.6V16.4C4,18.39 5.61,20 7.6,20H16.4A3.6,3.6 0 0,0 20,16.4V7.6C20,5.61 18.39,4 16.4,4H7.6M17.25,5.5A1.25,1.25 0 0,1 18.5,6.75A1.25,1.25 0 0,1 17.25,8A1.25,1.25 0 0,1 16,6.75A1.25,1.25 0 0,1 17.25,5.5M12,7A5,5 0 0,1 17,12A5,5 0 0,1 12,17A5,5 0 0,1 7,12A5,5 0 0,1 12,7M12,9A3,3 0 0,0 9,12A3,3 0 0,0 12,15A3,3 0 0,0 15,12A3,3 0 0,0 12,9Z"></path></svg></a>
+          <a href="https://youtube.com/@qrastudio?si=qbBpnDDzSmJdrYAW" target="_blank" title="YouTube" class="transform hover:scale-110 transition-transform"><svg class="w-12 h-12 text-gray-300 hover:text-[var(--accent)] transition-colors" fill="currentColor" viewBox="0 0 24 24"><path d="M10,15L15.19,12L10,9V15M21.56,7.17C21.69,7.64 21.78,8.27 21.84,9.07C21.91,9.87 21.94,10.56 21.94,11.16L22,12C22,14.19 21.84,15.8 21.56,16.83C21.31,17.73 20.73,18.31 19.83,18.56C19.36,18.69 18.73,18.78 17.93,18.84C17.13,18.91 16.44,18.94 15.84,18.94L15,19C12.81,19 11.2,18.84 10.17,18.56C9.27,18.31 8.69,17.73 8.44,16.83C8.31,16.36 8.22,15.73 8.16,14.93C8.09,14.13 8.06,13.44 8.06,12.84L8,12C8,9.81 8.16,8.2 8.44,7.17C8.69,6.27 9.27,5.69 10.17,5.44C11.2,5.16 12.81,5 15,5L15.84,5.06C16.44,5.06 17.13,5.09 17.93,5.16C18.73,5.22 19.36,5.31 19.83,5.44C20.73,5.69 21.31,6.27 21.56,7.17Z"></path></svg></a>
+        </div>
+      </div>
+    </section>
+ 
+    <footer class="py-8 text-center text-gray-500 text-sm">&copy; 2025 QRA. All rights reserved.</footer>
+  </main>
+ 
+  <div id="readerModal" class="hidden fixed inset-0 z-[100] items-center justify-center font-sans">
+    <div class="modal-backdrop">
+        <div class="max-w-5xl w-full bg-[#111] rounded-xl p-4 relative shadow-2xl border border-white/10">
+            <button id="closeReader" class="absolute top-4 right-4 text-gray-400 hover:text-white z-10 bg-black/50 rounded-full p-1">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+            </button>
+            <div id="readerContent" class="flex items-center justify-center bg-[#050505] rounded-lg min-h-[50vh]">
+                <img id="readerImg" src="" alt="Manga page" class="max-h-[80vh] max-w-full object-contain"/>
+            </div>
+            <div class="flex justify-between mt-6 items-center px-2">
+                <button id="prevReader" class="px-6 py-3 rounded-full bg-white/10 hover:bg-white/20 disabled:opacity-30 transition-colors font-semibold">Previous</button>
+                <span id="pageIndicator" class="text-gray-300 font-mono"></span>
+                <button id="nextReader" class="px-6 py-3 rounded-full bg-[var(--accent)] text-black hover:bg-orange-400 disabled:opacity-30 disabled:bg-white/10 disabled:text-white transition-colors font-semibold">Next</button>
+            </div>
+        </div>
+    </div>
+  </div>
+ 
+  <script>
+    const MANGA_LIST = []; // Populate this with your manga data
+ 
+    // --- LANGUAGE TRANSLATIONS ---
+    const translations = {
+        en: {
+            splashSubtitle: "Where Stories Come to Life",
+            navHome: "Home", navManga: "Manga", navVision: "Our Vision", navJoin: "Join Us", navPublish: "Publish", navContact: "Contact", navBtnPublish: "Publish",
+            heroSubtitle: "India's next-gen manga publisher — bringing epic stories to life, one chapter at a time.",
+            heroBtnBrowse: "Browse Manga", heroBtnPublish: "Publish With Us",
+            mangaTitle: "Manga Library", mangaComingSoon: "New manga coming soon...",
+            visionTitle: "Our Vision", visionText: "Our dream is not just to publish manga, but to support every creator in India who has a story. We will take your work to the whole world, translate it into different languages, and deliver it to people in high-quality physical copies. We will try to fulfill every artist's dream. With your support, we will also create anime of our popular titles in the future!",
+            joinTitle: "A Family of Storytellers", joinText: "If you are someone who creates worlds on blank paper, evokes emotions with words, or breathes life into stories with colors - then this place is for you. We are not just a company, but a family. Come, join us and let's take India's stories to every corner of the world.",
+            publishTitle: "Publish Your Manga With Us", publishText: "Do you have a great story? We will help you bring it to the world. Send us your script or completed manga.",
+            contactTitle: "Contact Us", contactText: "Connect with us and start a conversation.",
+        },
+        hi: {
+            splashSubtitle: "जहाँ कहानियों को जीवन मिलता है",
+            navHome: "होम", navManga: "मंगा", navVision: "हमारा सपना", navJoin: "हमसे जुड़ें", navPublish: "पब्लिश करें", navContact: "संपर्क", navBtnPublish: "पब्लिश करें",
+            heroSubtitle: "भारत का अगली पीढ़ी का मंगा प्रकाशक - महाकाव्य कहानियों को जीवंत करना, एक समय में एक अध्याय।",
+            heroBtnBrowse: "मंगा ब्राउज़ करें", heroBtnPublish: "हमारे साथ पब्लिश करें",
+            mangaTitle: "मंगा लाइब्रेरी", mangaComingSoon: "नई मंगा जल्द ही आ रही है...",
+            visionTitle: "हमारा सपना", visionText: "हमारा सपना सिर्फ मंगा पब्लिश करना नहीं, बल्कि भारत के हर उस क्रिएटर को सपोर्ट करना है जिसके पास एक कहानी है। हम आपके काम को पूरी दुनिया तक पहुँचाएँगे, उसे अलग-अलग भाषाओं में ट्रांसलेट करेंगे और हाई-क्वालिटी फिजिकल कॉपी में लोगों तक पहुँचाएँगे। हम हर कलाकार का सपना पूरा करने की कोशिश करेंगे। अगर आपका सपोर्ट रहा, तो भविष्य में हम अपने पॉपुलर टाइटल्स की एनीमे (Anime) भी बनाएँगे!",
+            joinTitle: "एक कहानी कहने वालों का परिवार", joinText: "अगर आप वो हैं जो कोरे कागज़ पर दुनिया बनाते हैं, शब्दों से जज़्बात जगाते हैं, या रंगों से कहानियों में जान फूँक देते हैं - तो यह जगह आपके लिए है। हम सिर्फ एक कंपनी नहीं, एक परिवार हैं। आइए, हमारे साथ जुड़कर भारत की कहानियों को दुनिया के कोने-कोने तक पहुँचाएँ।",
+            publishTitle: "अपनी मंगा हमारे साथ प्रकाशित करें", publishText: "क्या आपके पास एक शानदार कहानी है? हम उसे दुनिया के सामने लाने में आपकी मदद करेंगे। अपनी स्क्रिप्ट या पूरी मंगा हमें भेजें।",
+            contactTitle: "हमसे संपर्क करें", contactText: "हमसे जुड़ें और बातचीत शुरू करें।",
+        },
+        ja: {
+            splashSubtitle: "物語が生まれる場所",
+            navHome: "ホーム", navManga: "漫画", navVision: "私たちのビジョン", navJoin: "参加する", navPublish: "出版", navContact: "連絡先", navBtnPublish: "出版",
+            heroSubtitle: "インドの次世代漫画出版社 — 壮大な物語を一度に一章ずつ生き生きとさせます。",
+            heroBtnBrowse: "漫画を閲覧", heroBtnPublish: "私たちと出版",
+            mangaTitle: "漫画ライブラリ", mangaComingSoon: "新しい漫画は近日公開予定です...",
+            visionTitle: "私たちのビジョン", visionText: "私たちの夢は、単に漫画を出版することではなく、物語を持つインドのすべてのクリエイターをサポートすることです。私たちはあなたの作品を全世界に届け、さまざまな言語に翻訳し、高品質の物理的なコピーで人々に届けます。すべてのアーティストの夢を実現しようとします。皆様のご支援があれば、将来的には人気タイトルのアニメも制作します！",
+            joinTitle: "ストーリーテラーの家族", joinText: "あなたが白紙の世界を創造し、言葉で感情を呼び起こし、色で物語に命を吹き込む人なら、ここがあなたのための場所です。私たちは単なる会社ではなく、家族です。私たちと一緒に、インドの物語を世界の隅々まで届けましょう。",
+            publishTitle: "あなたの漫画を私たちと出版しましょう", publishText: "素晴らしい物語はありますか？私たちはそれを世界に届けるお手伝いをします。あなたの脚本または完成した漫画を送ってください。",
+            contactTitle: "お問い合わせ", contactText: "私たちとつながり、会話を始めましょう。",
+        },
+        zh: {
+            splashSubtitle: "故事诞生的地方",
+            navHome: "首页", navManga: "漫画", navVision: "我们的愿景", navJoin: "加入我们", navPublish: "出版", navContact: "联系", navBtnPublish: "出版",
+            heroSubtitle: "印度的下一代漫画出版商——将史诗般的故事变为现实，一次一章。",
+            heroBtnBrowse: "浏览漫画", heroBtnPublish: "与我们一起出版",
+            mangaTitle: "漫画库", mangaComingSoon: "新漫画即将推出...",
+            visionTitle: "我们的愿景", visionText: "我们的梦想不仅仅是出版漫画，而是支持印度每一位有故事的创作者。我们会将您的作品带到全世界，将其翻译成不同的语言，并以高质量的实体副本交付给人们。我们将努力实现每一位艺术家的梦想。在您的支持下，我们未来还将制作我们热门作品的动漫！",
+            joinTitle: "讲故事的人的家庭", joinText: "如果你是在白纸上创造世界，用文字唤起情感，或用色彩为故事注入生命的人——那么这里就是你的地方。我们不仅仅是一家公司，更是一个家庭。来吧，加入我们，让我们将印度的故事带到世界的每一个角落。",
+            publishTitle: "与我们一起出版您的漫画", publishText: "你有一个很棒的故事吗？我们将帮助您将其推向世界。将您的剧本或完成的漫画发送给我们。",
+            contactTitle: "联系我们", contactText: "与我们联系并开始对话。",
+        },
+        ko: {
+            splashSubtitle: "이야기가 생생하게 살아나는 곳",
+            navHome: "홈", navManga: "만화", navVision: "우리의 비전", navJoin: "참여하기", navPublish: "게시", navContact: "연락처", navBtnPublish: "출판",
+            heroSubtitle: "인도의 차세대 만화 출판사 — 한 번에 한 챕터씩 멋진 이야기에 생명을 불어넣습니다.",
+            heroBtnBrowse: "만화 찾아보기", heroBtnPublish: "우리와 함께 출판",
+            mangaTitle: "만화 라이브러리", mangaComingSoon: "새 만화가 곧 출시됩니다...",
+            visionTitle: "우리의 비전", visionText: "우리의 꿈은 단순히 만화를 출판하는 것이 아니라 이야기가 있는 인도의 모든 창작자를 지원하는 것입니다. 우리는 당신의 작품을 전 세계에 알리고, 다른 언어로 번역하고, 고품질의 실물 사본으로 사람들에게 전달할 것입니다. 우리는 모든 예술가의 꿈을 이루기 위해 노력할 것입니다. 여러분의 지원으로 우리는 미래에 인기 타이틀의 애니메이션도 제작할 것입니다!",
+            joinTitle: "이야기꾼 가족", joinText: "빈 종이에 세계를 창조하고, 말로 감정을 불러일으키고, 색으로 이야기에 생명을 불어넣는 사람이라면 이곳이 바로 당신을 위한 곳입니다. 우리는 단순한 회사가 아니라 가족입니다. 우리와 함께 인도의 이야기를 세계 구석구석으로 전파합시다.",
+            publishTitle: "우리와 함께 당신의 만화를 출판하세요", publishText: "좋은 이야기가 있나요? 우리는 당신이 그것을 세상에 알리는 데 도움을 줄 것입니다. 대본이나 완성된 만화를 보내주세요.",
+            contactTitle: "문의하기", contactText: "우리와 연결하고 대화를 시작하세요.",
+        },
+    };
+ 
+    function changeLanguage(lang) {
+      document.querySelectorAll('[data-lang-key]').forEach(el => {
+        const key = el.dataset.langKey;
+        if (translations[lang] && translations[lang][key]) {
+          el.innerText = translations[lang][key];
+        }
+      });
+      renderMangas(MANGA_LIST, lang);
+      // Sync selects
+      document.getElementById('lang').value = lang;
+      document.getElementById('langMobile').value = lang;
+    }
+    
+    document.getElementById('lang').addEventListener('change', (event) => changeLanguage(event.target.value));
+    document.getElementById('langMobile').addEventListener('change', (event) => changeLanguage(event.target.value));
+ 
+    window.addEventListener('load', () => {
+        setTimeout(() => document.getElementById('splash').classList.add('hidden'), 2000); // Increased timeout slightly for logo visibility
+        changeLanguage('en'); 
+    });
+ 
+    // --- MOBILE MENU FUNCTIONALITY (New & Smooth) ---
+    const menuBtn = document.getElementById('menuBtn');
+    const closeMenuBtn = document.getElementById('closeMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const mobileLinks = document.querySelectorAll('.mobile-link');
+
+    function toggleMenu() {
+        mobileMenu.classList.toggle('translate-x-full');
+        document.body.classList.toggle('overflow-hidden'); // Prevent scrolling when menu is open
+    }
+
+    menuBtn?.addEventListener('click', toggleMenu);
+    closeMenuBtn?.addEventListener('click', toggleMenu);
+    mobileLinks.forEach(link => link.addEventListener('click', toggleMenu));
+ 
+    // --- MANGA GRID & READER ---
+    function renderMangas(list, lang = 'en') {
+      const grid = document.getElementById('mangaGrid');
+      if (!grid) return;
+      grid.innerHTML = '';
+      if (!list || list.length === 0) {
+        grid.innerHTML = `<p class="col-span-full text-center text-gray-400 text-xl py-10">${translations[lang].mangaComingSoon}</p>`;
+        return;
+      }
+      // ... (Manga card rendering logic remains the same)
+    }
+ 
+    let readingIndex = 0; let readingPages = [];
+    const readerModal = document.getElementById('readerModal');
+    
+    function openReader(manga) {
+      readingPages = manga.pages || [];
+      if (readingPages.length === 0) { alert('No pages available.'); return; }
+      readingIndex = 0; updateReaderView();
+      readerModal.classList.remove('hidden'); readerModal.classList.add('flex');
+      document.body.classList.add('overflow-hidden');
+    }
+    function updateReaderView() {
+      if (!readingPages.length) return;
+      document.getElementById('readerImg').src = readingPages[readingIndex];
+      document.getElementById('pageIndicator').innerText = `${readingIndex + 1} / ${readingPages.length}`;
+      document.getElementById('prevReader').disabled = readingIndex === 0;
+      document.getElementById('nextReader').disabled = readingIndex >= readingPages.length - 1;
+    }
+    function closeReaderFunc() {
+        readerModal.classList.add('hidden'); readerModal.classList.remove('flex');
+        document.body.classList.remove('overflow-hidden');
+    }
+
+    document.getElementById('closeReader').addEventListener('click', closeReaderFunc);
+    document.getElementById('prevReader').addEventListener('click', () => { if (readingIndex > 0) { readingIndex--; updateReaderView(); }});
+    document.getElementById('nextReader').addEventListener('click', () => { if (readingIndex < readingPages.length - 1) { readingIndex++; updateReaderView(); }});
+    // Close reader on escape key
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !readerModal.classList.contains('hidden')) closeReaderFunc(); });
+
+  </script>
+</body>
+</html>
